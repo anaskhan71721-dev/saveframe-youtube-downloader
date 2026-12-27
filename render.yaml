@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: saveframe
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: RATE_LIMIT_INFO_PER_MIN
+        value: "25"
+      - key: RATE_LIMIT_DOWNLOAD_PER_MIN
+        value: "6"
+      - key: MAX_VIDEO_DURATION_MIN
+        value: "180"
+      - key: PUBLIC_SITE_URL
+        sync: false
+      - key: YTDLP_PROXY
+        sync: false

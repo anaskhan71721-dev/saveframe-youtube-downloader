@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaveFrame — Download YouTube Videos in 4K, 1080p Full HD &amp; 720p HD</title>
+  <meta
+    name="description"
+    content="Free online YouTube video downloader. Paste any YouTube link, choose 4K, 1440p, 1080p Full HD, 720p HD MP4 or 320kbps MP3 audio, and download directly to your PC or phone."
+  />
+  <meta name="keywords" content="youtube video downloader, download youtube 1080p, youtube to mp4, youtube to mp3, 4k youtube downloader, 720p hd video downloader" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:title" content="SaveFrame — Download YouTube Videos in 4K, 1080p Full HD &amp; 720p HD" />
+  <meta property="og:description" content="Paste any YouTube link, choose your quality from 4K to 720p HD MP4 or MP3 audio, and save directly to your PC or phone." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SaveFrame — YouTube Video Downloader" />
+  <meta name="twitter:description" content="Fast, clean YouTube video &amp; audio downloader supporting 4K, 1080p Full HD, 720p HD MP4 and MP3." />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "SaveFrame",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All",
+      "description": "Download YouTube videos in 4K, 1440p, 1080p Full HD, 720p HD MP4 or MP3 audio directly to your PC or phone.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" id="brand-link" aria-label="SaveFrame Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
+        </span>
+        <span>SaveFrame</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#formats">Formats</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="mode-indicator" id="mode-indicator" title="Backend connection status">
+        <span class="mode-dot" aria-hidden="true"></span>
+        <span id="mode-label">Preview Mode</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">Save YouTube videos in crisp HD.</h1>
+        <p class="hero-subtitle">
+          Paste any creator’s video link, pick your preferred resolution from 4K to 720p HD or MP3 audio, and download directly to your PC.
+        </p>
+
+        <form class="downloader-form" id="url-form" novalidate>
+          <label for="youtube-url-input" class="sr-only">YouTube video URL</label>
+          <div class="input-shell">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+            </span>
+
+            <input
+              type="url"
+              id="youtube-url-input"
+              class="url-input"
+              placeholder="Paste YouTube video link (https://youtube.com/watch?v=...)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+
+            <div class="input-actions">
+              <button type="button" id="clear-btn" class="btn-clear hidden" aria-label="Clear link" title="Clear link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+
+              <button type="button" id="paste-btn" class="btn-ghost-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                </svg>
+                Paste
+              </button>
+
+              <button type="submit" id="fetch-btn" class="btn-primary">
+                Fetch Video
+              </button>
+            </div>
+          </div>
+
+          <div class="helper-row">
+            <button type="button" id="sample-btn" class="sample-link-btn">
+              Try with a sample video
+            </button>
+            <span class="format-summary">MP4 · 4K · 1080p HD · 720p HD · 480p · MP3</span>
+          </div>
+
+          <div id="error-banner" class="error-banner hidden" role="alert">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" x2="12" y1="8" y2="12" />
+              <line x1="12" x2="12.01" y1="16" y2="16" />
+            </svg>
+            <span id="error-text"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="result-stage hidden" id="result-stage" aria-live="polite">
+      <div class="container">
+        <!-- Loading Skeleton -->
+        <div class="card-surface hidden" id="skeleton-card">
+          <div class="skeleton-grid">
+            <div>
+              <div class="skeleton-block skeleton-thumb"></div>
+              <div class="skeleton-block skeleton-line"></div>
+              <div class="skeleton-block skeleton-line short"></div>
+            </div>
+            <div>
+              <div class="skeleton-block skeleton-row"></div>
+              <div class="skeleton-block skeleton-row"></div>
+              <div class="skeleton-block skeleton-row"></div>
+              <div class="skeleton-block skeleton-row"></div>
+              <div class="skeleton-block skeleton-row" style="margin-top:18px;height:52px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ready Video Preview Card -->
+        <div class="card-surface hidden" id="video-card">
+          <div class="result-grid">
+            <div>
+              <div class="thumb-wrap">
+                <img id="video-thumb" src="./sample-thumb.jpg" alt="Video thumbnail preview" />
+                <span class="duration-badge" id="video-duration">14:28</span>
+              </div>
+
+              <div class="video-meta">
+                <h2 class="video-title" id="video-title">Video title</h2>
+                <div class="meta-row">
+                  <span class="channel-name" id="video-channel">Creator Name</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span id="video-views">1.4M views</span>
+                </div>
+                <a id="source-link" class="source-link" href="#" target="_blank" rel="noopener noreferrer">
+                  Open original on YouTube
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="picker-col">
+              <div class="segmented-tabs" role="tablist" aria-label="Download format type">
+                <button type="button" class="tab-btn is-active" id="tab-video" role="tab" aria-selected="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="14" x="3" y="5" rx="2" />
+                    <path d="m10 9 5 3-5 3Z" />
+                  </svg>
+                  Video (MP4)
+                </button>
+                <button type="button" class="tab-btn" id="tab-audio" role="tab" aria-selected="false">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                  </svg>
+                  Audio (MP3)
+                </button>
+              </div>
+
+              <div class="quality-list" id="quality-list" role="radiogroup" aria-label="Quality options"></div>
+
+              <button type="button" id="download-btn" class="btn-primary download-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 21h14" />
+                </svg>
+                <span id="download-btn-label">Download 1080p MP4</span>
+              </button>
+
+              <p class="download-note" id="download-note">
+                File saves directly to your PC’s default Downloads folder.
+              </p>
+
+              <div class="status-box hidden" id="status-box">
+                <div class="status-top">
+                  <span id="status-title">Preparing download…</span>
+                  <span class="status-pct" id="status-pct">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="status-meta">
+                  <span id="status-speed">Connecting to stream…</span>
+                  <span id="status-eta"></span>
+                </div>
+                <div class="status-actions hidden" id="status-actions">
+                  <button type="button" class="btn-secondary" id="choose-another-btn">Choose another quality</button>
+                  <button type="button" class="btn-secondary" id="new-link-btn">Download another video</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      OPTIONAL AD SLOT #1 (Below Downloader Result)
+      Paste your ad network script (e.g., Adsterra / Monetag / direct sponsor banner) inside .ad-slot-inner
+      and remove the "hidden" class when ready to monetize.
+    -->
+    <aside class="ad-slot hidden" data-ad-slot="below-hero" aria-label="Advertisement">
+      <div class="container">
+        <div class="ad-slot-inner">
+          <span class="ad-label">Advertisement</span>
+          <!-- AD CODE GOES HERE -->
+        </div>
+      </div>
+    </aside>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header" id="formats">
+          <h2 class="section-title">Three steps to your PC</h2>
+          <p class="section-desc">Designed to stay out of your way—no cluttered ads, no pop-ups, and clean file naming.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-item">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Copy &amp; paste the link</h3>
+            <p class="step-text">Grab any YouTube video URL (<code>youtube.com/watch?v=...</code> or <code>youtu.be/...</code>) and click Paste or press Enter.</p>
+          </article>
+
+          <article class="step-item">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Pick your exact quality</h3>
+            <p class="step-text">Choose between 4K Ultra HD, 1080p Full HD, 720p HD, 480p SD in MP4—or switch tabs for studio-quality MP3 audio.</p>
+          </article>
+
+          <article class="step-item">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Download straight to disk</h3>
+            <p class="step-text">Hit download and your browser saves the finished video directly into your PC’s Downloads folder.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Frequently asked questions</h2>
+          <p class="section-desc">Everything you need to know about running downloads and supported formats.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>How do I enable real downloads directly to my PC?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Browsers block direct YouTube downloads from static pages, so SaveFrame includes a lightweight Python backend powered by <code>yt-dlp</code>. Run <code>uvicorn server:app --port 8000</code> inside the <code>saveframe</code> folder and open <code>http://127.0.0.1:8000</code>—the top-right badge will switch to <strong>Local Engine Ready</strong> and downloads will stream straight to your PC.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Why is ffmpeg recommended for 1080p Full HD and 4K?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              YouTube stores 1080p, 1440p, and 4K video tracks separately from the audio track. Installing <code>ffmpeg</code> lets SaveFrame automatically combine both into a single playable MP4 file and convert audio streams to 320 kbps MP3.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Where are downloaded videos saved on my computer?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Files are delivered using standard browser download headers (<code>Content-Disposition: attachment</code>), so they go straight to your browser’s default <strong>Downloads</strong> folder with the video title and resolution included in the filename.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Which links are allowed?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              SaveFrame supports standard <code>youtube.com/watch</code>, <code>youtu.be/</code>, <code>youtube.com/shorts/</code>, and <code>music.youtube.com</code> links. Only download content you own or have permission to save for offline viewing.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>SaveFrame</strong>
+      <p class="footer-disclaimer">
+        Built for personal offline viewing of videos you own or have permission from the creator to download. Please respect copyright laws and YouTube’s Terms of Service.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
